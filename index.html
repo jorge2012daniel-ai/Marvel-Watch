@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Marvel Watch</title>
+<meta name="claude:search" content="Marvel Watch é um app pessoal para acompanhar filmes e séries, com a maratona do Universo Marvel (46 posições) já cadastrada. Permite marcar assistido, reassistido, dar notas, ver histórico e estatísticas, e ter uma biblioteca própria. Visual escuro no estilo Letterboxd e Disney+.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Marvel Watch">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root{--bg:#0b0b0d;--c:#16161a;--b:#26262c;--t:#f2f2f4;--m:#8d8d96;--r:#e62429;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.4 -apple-system,"SF Pro Text",Inter,Roboto,system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+#app{max-width:720px;margin:0 auto;padding:14px 14px 0;animation:in .25s}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+h1{font-size:28px;letter-spacing:3px;margin:4px 0 14px;font-weight:800}h1 b{color:var(--r)}h2{margin:0 0 4px;font-size:20px}h3{font-size:13px;color:var(--m);text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+.mu{color:var(--m);font-size:13px;margin:0}
+.box{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:14px;margin-bottom:12px}
+.bar{height:10px;background:#26262c;border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#9b1217,var(--r));transition:width .5s}
+.pct{font-size:34px;font-weight:800}.pct small{font-size:14px;color:var(--m);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:520px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;overflow:hidden;position:relative;transition:transform .15s}.card:active{transform:scale(.97)}
+.card .ci{padding:8px 10px 10px}.card b{display:block;font-size:13px;line-height:1.25;min-height:32px}.card span.s{display:block;color:var(--m);font-size:11px;margin-top:2px}
+.pn{position:absolute;top:6px;left:6px;background:rgba(0,0,0,.75);border:1px solid var(--b);border-radius:8px;padding:1px 7px;font-size:12px;font-weight:700;z-index:2}
+.po{aspect-ratio:2/3;background:linear-gradient(160deg,#2a1214,#111);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-weight:700;font-size:13px;color:#c9c9d0;width:100%;overflow:hidden}.po img{width:100%;height:100%;object-fit:cover;display:block}
+.po.big{width:100px;flex:none;border-radius:10px}.po.sm{width:46px;flex:none;border-radius:6px;font-size:8px;padding:2px}
+.st{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;margin-top:5px;border:1px solid}
+.nao{color:#9b9ba3;border-color:#3a3a42}.assistido{color:#3ddc84;border-color:#1f6b42}.reassistido{color:#5aa9ff;border-color:#234f85}.assistindo{color:#ffb020;border-color:#7a560c}
+.tb{display:flex;gap:8px;margin-bottom:10px}input,select,textarea{width:100%;background:#101013;color:var(--t);border:1px solid var(--b);border-radius:10px;padding:11px;font:inherit;font-size:16px}textarea{min-height:80px}
+label{display:block;font-size:12px;color:var(--m);margin:10px 0 4px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--b);background:var(--c);color:var(--m);border-radius:20px;padding:6px 13px;font-size:13px}.chip.on{background:var(--r);border-color:var(--r);color:#fff}
+.btn{background:var(--c);color:var(--t);border:1px solid var(--b);border-radius:11px;padding:12px;font:inherit;font-weight:600;width:100%;margin-top:8px}.btn.red{background:var(--r);border-color:var(--r)}.btn.sm{width:auto;padding:8px 12px;margin:0}
+.row{display:flex;gap:8px}.row>*{flex:1}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(14,14,17,.94);backdrop-filter:blur(14px);border-top:1px solid var(--b);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
+nav button{flex:1;background:none;border:0;color:var(--m);padding:9px 0 8px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px}nav button i{font-style:normal;font-size:20px}nav button.on{color:var(--r)}
+.bd{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:30;display:flex;align-items:flex-end;justify-content:center;animation:fd .2s}@keyframes fd{from{opacity:0}}
+.sh{background:#121215;border:1px solid var(--b);border-radius:20px 20px 0 0;width:100%;max-width:720px;max-height:92vh;overflow:auto;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.dh{display:flex;gap:14px;margin-bottom:14px}.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.seg button{background:var(--c);border:1px solid var(--b);color:var(--m);padding:10px;border-radius:10px;font:inherit;font-size:13px}.seg button.on{font-weight:700;background:#1d1d22}
+.v{border-top:1px solid var(--b);padding:10px 0;display:flex;gap:10px;align-items:flex-start}.v>div{flex:1}.v button{background:none;border:0;color:var(--m);font-size:16px;padding:4px 8px}
+.hi{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--b)}.hi>div{flex:1}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stats .box{margin:0}.stats b{font-size:24px;display:block}
+.rb{position:absolute;right:6px;top:6px;z-index:3;display:flex;flex-direction:column;gap:4px}.rb button{background:var(--r);color:#fff;border:0;border-radius:8px;width:30px;height:30px;font-size:15px}
+.card.dr{outline:2px dashed var(--r)}#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:20px;font-size:14px;z-index:50;display:none}
+.empty{text-align:center;color:var(--m);padding:30px 0}
+</style></head><body>
+<div id="app"></div><nav id="nav"></nav><div id="m"></div><div id="toast"></div>
+<script>
+const KEY='marvelwatch.v1';
+const SEED=[["Capitão América: O Primeiro Vingador",2011,124],["Capitã Marvel",2019,123],["Homem de Ferro",2008,126],["O Incrível Hulk",2008,112],["Homem de Ferro 2",2010,124],["Thor",2011,115],["Os Vingadores",2012,143],["Homem de Ferro 3",2013,130],["Thor: O Mundo Sombrio",2013,112],["Capitão América: O Soldado Invernal",2014,136],["Guardiões da Galáxia",2014,121],["Guardiões da Galáxia Vol. 2",2017,136],["Vingadores: Era de Ultron",2015,141],["Homem-Formiga",2015,117],["Capitão América: Guerra Civil",2016,147],["Viúva Negra",2021,134],["Pantera Negra",2018,134],["Homem-Aranha: De Volta ao Lar",2017,133],["Doutor Estranho",2016,115],["Thor: Ragnarok",2017,130],["Homem-Formiga e a Vespa",2018,118],["Vingadores: Guerra Infinita",2018,149],["Vingadores: Ultimato",2019,181],["Loki (1ª temporada)",2021,null,'s',1,6],["WandaVision",2021,null,'s',1,9],["Homem-Aranha: Longe de Casa",2019,129],["Falcão e o Soldado Invernal",2021,null,'s',1,6],["Shang-Chi e a Lenda dos Dez Anéis",2021,132],["Eternos",2021,156],["Homem-Aranha: Sem Volta Para Casa",2021,148],["Doutor Estranho no Multiverso da Loucura",2022,126],["Thor: Amor e Trovão",2022,118],["Pantera Negra: Wakanda Para Sempre",2022,161],["Homem-Formiga e a Vespa: Quantumania",2023,125],["Guardiões da Galáxia Vol. 3",2023,150],["As Marvels",2023,105],["Loki (2ª temporada)",2023,null,'s',1,6],["Deadpool & Wolverine",2024,128],["Agatha Desde Sempre",2024,null,'s',1,9],["Capitão América: Admirável Mundo Novo",2025,118],["Thunderbolts*",2025,127],["Quarteto Fantástico: Primeiros Passos",2025,115],["Demolidor: Renascido (1ª e 2ª temporadas)",2025,null,'s',2,null],["VisionQuest",null,null,'s'],["Homem-Aranha: Um Novo Dia",2026,null],["Vingadores: Doutor Destino",2026,null]];
+const ST=[['nao','Não assistido'],['assistido','Assistido'],['reassistido','Reassistido'],['assistindo','Assistindo']];
+const SL=Object.fromEntries(ST);
+let S,ui={tab:'home',q:'',f:'all',s:'custom',re:false,det:null},cb=null,tmpP=null;
+const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function seed(){return SEED.map((r,i)=>({id:'m'+i,col:'m',title:r[0],year:r[1],runtime:r[2],type:r[3]||'f',seasons:r[4]??null,eps:r[5]??null,poster:'',status:'nao',views:[]}))}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}if(!S||!Array.isArray(S.items)){S={items:seed()};save()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Não foi possível salvar (armazenamento cheio). Use pôsteres menores.')}if(typeof queue==='function')queue()}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2800)}
+const col=c=>S.items.filter(i=>i.col===c),get=id=>S.items.find(i=>i.id===id),pos=it=>col(it.col).indexOf(it)+1;
+const done=i=>i.status==='assistido'||i.status==='reassistido';
+const fd=d=>d?d.split('-').reverse().join('/'):'—',today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const rate=i=>avg(i.views.filter(v=>v.n!=null).map(v=>v.n));
+function meta(i){const p=[i.type==='s'?'Série':'Filme',i.year||'ano pendente'];if(i.type==='s'){p.push(i.seasons?i.seasons+(i.seasons>1?' temporadas':' temporada'):'temporadas pendentes');if(i.eps)p.push(i.eps+' episódios')}else p.push(i.runtime?i.runtime+' min':'duração pendente');return p.join(' · ')}
+function poster(i,c=''){const u=purl(i.poster);return`<div class="po ${c}">${u?`<img src="${esc(u)}" alt="" onload="PO['${i.id}']=1;delete PF['${i.id}']" onerror="PF['${i.id}']=1;delete PO['${i.id}'];this.nextElementSibling.style.display='';this.remove()">`:''}<span style="${u?'display:none':''}">${esc(i.title)}</span></div>`}
+function stats(){const a=S.items,v=a.flatMap(i=>i.views.map(x=>({...x,i})));const r=v.filter(x=>x.n!=null).map(x=>x.n);
+ const mins=v.reduce((s,x)=>s+(x.i.runtime||0),0),M=col('m');
+ return{total:a.length,films:a.filter(i=>i.type==='f'&&done(i)).length,series:a.filter(i=>i.type==='s'&&done(i)).length,nao:a.filter(i=>i.status==='nao').length,rewatch:a.reduce((s,i)=>s+Math.max(0,i.views.length-1),0),hours:mins/60,avg:avg(r),mDone:M.filter(done).length,mTotal:M.length}}
+const pct=s=>s.mTotal?(s.mDone/s.mTotal*100):0,f1=n=>n.toFixed(1).replace('.',',');
+
+function render(){
+ const T=[['home','⌂','Início'],['m','▦','Marvel'],['l','☰','Biblioteca'],['hist','↺','Histórico'],['perfil','☺','Perfil']];
+ $('#nav').innerHTML=T.map(t=>`<button class="${ui.tab===t[0]?'on':''}" data-act="tab" data-v="${t[0]}"><i>${t[1]}</i>${t[2]}</button>`).join('');
+ const p=ui.tab;$('#app').innerHTML=p==='home'?home():p==='hist'?hist():p==='perfil'?perfil():lista(p);
+ if(p==='m'||p==='l')drawGrid();window.scrollTo(0,0)}
+function prog(s){return`<div class="pct">${f1(pct(s))}%<small> · ${s.mDone} de ${s.mTotal} concluídas</small></div><div class="bar"><i style="width:${pct(s)}%"></i></div>`}
+function home(){const s=stats(),nx=col('m').find(i=>i.status==='nao');
+ const rec=S.items.flatMap(i=>i.views.map(v=>({...v,i}))).sort((a,b)=>b.d.localeCompare(a.d)||b.t-a.t).slice(0,8);
+ return`<h1>MARVEL <b>WATCH</b></h1><div class="box"><h3 style="margin-top:0">Maratona Marvel</h3>${prog(s)}<button class="btn red" data-act="tab" data-v="m">Ver lista completa</button></div>
+ <h3>Próxima produção</h3>${nx?`<div class="box hi" style="border:1px solid var(--b)" data-act="open" data-id="${nx.id}">${poster(nx,'sm')}<div><b>#${pos(nx)} ${esc(nx.title)}</b><p class="mu">${meta(nx)}</p></div></div>`:'<div class="box mu">Nenhuma produção Marvel pendente. 🎉</div>'}
+ <h3>Últimas assistidas</h3>${rec.length?`<div class="chips" style="gap:10px">${rec.map(r=>`<div style="flex:none;width:92px" data-act="open" data-id="${r.i.id}">${poster(r.i)}<p class="mu" style="margin-top:4px">${fd(r.d)}</p></div>`).join('')}</div>`:'<p class="mu">Nada registrado ainda.</p>'}
+ <h3>Resumo</h3>${statGrid(s)}`}
+function statGrid(s){const c=[['Obras cadastradas',s.total],['Filmes assistidos',s.films],['Séries concluídas',s.series],['Não assistidas',s.nao],['Reassistências',s.rewatch],['Horas assistidas',f1(s.hours)+' h'],['Nota média',s.avg==null?'—':f1(s.avg)],['Marvel concluída',f1(pct(s))+'%']];
+ return`<div class="stats">${c.map(x=>`<div class="box"><b>${x[1]}</b><span class="mu">${x[0]}</span></div>`).join('')}</div>`}
+function lista(c){const F=[['all','Todas'],['done','Assistidas'],['nao','Não assistidas'],['reassistido','Reassistidas'],['assistindo','Assistindo'],['f','Filmes'],['s','Séries']];
+ return`<h1>${c==='m'?'MARVEL':'MINHA <b>BIBLIOTECA</b>'}</h1>
+ <div class="tb"><input id="q" type="search" placeholder="Buscar por título" value="${esc(ui.q)}" oninput="ui.q=this.value;drawGrid()"></div>
+ <div class="chips">${F.map(f=>`<button class="chip ${ui.f===f[0]?'on':''}" data-act="filt" data-v="${f[0]}">${f[1]}</button>`).join('')}</div>
+ <div class="tb"><select onchange="ui.s=this.value;drawGrid()"><option value="custom">Ordem personalizada</option><option value="year">Ano de lançamento</option><option value="alpha">Ordem alfabética</option><option value="rate">Maior avaliação</option><option value="date">Data em que assisti</option></select>
+ <button class="btn sm" data-act="reo">${ui.re?'Concluir':'Reordenar'}</button><button class="btn sm red" data-act="new">+ Novo</button></div><div id="grid" class="grid"></div>`}
+function drawGrid(){const c=ui.tab,all=col(c),P=new Map(all.map((x,i)=>[x,i+1])),q=ui.q.trim().toLowerCase();
+ const sel=document.querySelector('.tb select');if(sel)sel.value=ui.s;
+ let a=all.filter(i=>(!q||i.title.toLowerCase().includes(q))&&(ui.f==='all'||(ui.f==='done'?done(i):ui.f==='f'||ui.f==='s'?i.type===ui.f:i.status===ui.f)));
+ const ld=i=>i.views.reduce((m,v)=>v.d>m?v.d:m,'');
+ if(ui.s==='year')a.sort((x,y)=>(x.year||9999)-(y.year||9999));if(ui.s==='alpha')a.sort((x,y)=>x.title.localeCompare(y.title,'pt'));
+ if(ui.s==='rate')a.sort((x,y)=>(rate(y)??-1)-(rate(x)??-1));if(ui.s==='date')a.sort((x,y)=>ld(y).localeCompare(ld(x)));
+ const can=ui.re&&ui.s==='custom'&&ui.f==='all'&&!q;
+ $('#grid').innerHTML=a.length?a.map(i=>`<div class="card" data-act="open" data-id="${i.id}" ${can?'draggable="true"':''}><div class="pn">${P.get(i)}</div>${can?`<div class="rb"><button data-act="up" data-id="${i.id}">↑</button><button data-act="dn" data-id="${i.id}">↓</button></div>`:''}${poster(i)}<div class="ci"><b>${esc(i.title)}</b><span class="s">${meta(i)}</span><span class="st ${i.status}">${SL[i.status]}${rate(i)!=null?' · ★ '+f1(rate(i)):''}</span></div></div>`).join(''):'<div class="empty" style="grid-column:1/-1">Nenhuma obra encontrada.</div>';
+ if(ui.re&&!can)toast('Reordenar: use ordem personalizada, filtro “Todas” e sem busca')}
+function hist(){const v=S.items.flatMap(i=>i.views.map((x,k)=>({...x,i,k}))).sort((a,b)=>b.d.localeCompare(a.d)||b.t-a.t);
+ return`<h1>HISTÓRICO</h1>${v.length?v.map(x=>`<div class="hi" data-act="open" data-id="${x.i.id}">${poster(x.i,'sm')}<div><b>${esc(x.i.title)}</b><p class="mu">${fd(x.d)} · Visualização nº ${x.k+1}</p></div><b>${x.n!=null?'★ '+f1(x.n):'—'}</b></div>`).join(''):'<div class="empty">Nenhuma visualização registrada ainda.</div>'}`}
+function perfil(){const s=stats();return`<h1>PERFIL</h1><div class="box"><h3 style="margin-top:0">Progresso Marvel</h3>${prog(s)}</div>${statGrid(s)}
+ <h3>Diagnóstico de cartazes</h3><div class="box"><div id="dg">${diag()}</div><button class="btn red" data-act="fixp">Corrigir cartazes</button><p class="mu" style="margin-top:8px">No campo de cartaz de cada obra você pode colar a URL completa (https) ou só o caminho da TMDB, começando com /.</p></div>
+ <h3>Sincronização</h3><div class="box"><p class="mu" id="sy">${esc(sy)}</p><p class="mu" style="margin-top:8px">Seu login é a sua conta do Claude. Abra este mesmo link em outro celular, entrando na mesma conta, e tudo aparece igual, atualizado automaticamente.</p></div>
+ <h3>Backup</h3><div class="box"><button class="btn red" data-act="exp">Exportar dados (JSON)</button><button class="btn" data-act="imp">Importar backup</button><p class="mu" style="margin-top:10px">Seus dados ficam salvos neste navegador. Exporte de tempos em tempos e guarde o texto em um lugar seguro.</p></div>`}
+
+function M(h){$('#m').innerHTML=`<div class="bd" data-act="bd"><div class="sh">${h}</div></div>`}
+function closeM(){$('#m').innerHTML='';ui.det=null;tmpP=null}
+function detail(id){const i=get(id);if(!i)return closeM();ui.det=id;
+ M(`<div class="dh">${poster(i,'big')}<div><h2>${esc(i.title)}</h2><p class="mu">#${pos(i)} · ${meta(i)}</p><span class="st ${i.status}">${SL[i.status]}</span></div></div>
+ <div class="seg">${ST.map(s=>`<button class="${i.status===s[0]?'on '+s[0]:''}" data-act="status" data-id="${id}" data-v="${s[0]}">${s[1]}</button>`).join('')}</div>
+ <button class="btn red" data-act="addv" data-id="${id}">+ Registrar visualização</button>
+ <h3>Visualizações (${i.views.length})</h3>${i.views.length?i.views.map((v,k)=>`<div class="v"><div><b>${k+1}ª · ${fd(v.d)}</b> ${v.n!=null?'· ★ '+f1(v.n)+'/10':''}<p class="mu">${esc(v.c)}</p></div><button data-act="editv" data-id="${id}" data-k="${k}">✎</button><button data-act="delv" data-id="${id}" data-k="${k}">✕</button></div>`).join(''):'<p class="mu">Nenhuma ainda.</p>'}
+ <div class="row" style="margin-top:14px"><button class="btn" data-act="edit" data-id="${id}">Editar</button><button class="btn" data-act="del" data-id="${id}">Excluir</button></div><button class="btn" data-act="close">Fechar</button>`)}
+function viewForm(id,k=-1){const v=k>=0?get(id).views[k]:{d:today(),n:'',c:''};
+ M(`<h2>${k>=0?'Editar visualização':'Registrar visualização'}</h2><label>Data</label><input id="vd" type="date" value="${v.d}"><label>Nota pessoal (0 a 10)</label><input id="vn" type="number" min="0" max="10" step="0.5" inputmode="decimal" value="${v.n??''}"><label>Comentário</label><textarea id="vc">${esc(v.c)}</textarea>
+ <button class="btn red" data-act="savev" data-id="${id}" data-k="${k}">Salvar</button><button class="btn" data-act="back" data-id="${id}">Cancelar</button>`)}
+function itemForm(id,c){const i=id?get(id):{title:'',type:'f',year:'',runtime:'',seasons:'',eps:'',poster:'',col:c};const n=id?pos(i):col(i.col).length+1;tmpP=null;
+ M(`<h2>${id?'Editar produção':'Nova produção'}</h2><label>Título</label><input id="ft" value="${esc(i.title)}"><div class="row"><div><label>Tipo</label><select id="fy"><option value="f" ${i.type==='f'?'selected':''}>Filme</option><option value="s" ${i.type==='s'?'selected':''}>Série</option></select></div><div><label>Ano (vazio = pendente)</label><input id="fa" type="number" inputmode="numeric" value="${i.year??''}"></div></div>
+ <div class="row"><div><label>Duração (min) — séries: total opcional</label><input id="fr" type="number" inputmode="numeric" value="${i.runtime??''}"></div><div><label>Posição</label><input id="fp" type="number" min="1" value="${n}"></div></div>
+ <div class="row"><div><label>Temporadas</label><input id="fs" type="number" inputmode="numeric" value="${i.seasons??''}"></div><div><label>Episódios</label><input id="fe" type="number" inputmode="numeric" value="${i.eps??''}"></div></div>
+ <label>Cartaz: escolher imagem da galeria</label><input id="ff" type="file" accept="image/*" onchange="pickP(this)"><label>ou URL do cartaz</label><input id="fu" type="url" placeholder="https://…" value="${i.poster&&!i.poster.startsWith('data:')?esc(i.poster):''}">
+ <button class="btn red" data-act="savei" data-id="${id||''}" data-c="${i.col}">Salvar</button><button class="btn" data-act="${id?'back':'close'}" data-id="${id||''}">Cancelar</button>`)}
+function pickP(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const w=Math.min(240,im.width),cv=document.createElement('canvas');cv.width=w;cv.height=im.height*w/im.width;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);tmpP=cv.toDataURL('image/jpeg',.65);toast('Cartaz carregado')};im.src=r.result};r.readAsDataURL(f)}
+function conf(msg,fn){cb=fn;M(`<h2>Confirmar</h2><p>${msg}</p><button class="btn red" data-act="ok">Confirmar</button><button class="btn" data-act="close">Cancelar</button>`)}
+function refresh(){save();render();if(ui.det)detail(ui.det)}
+function mv(c,id,to){const a=col(c),i=a.findIndex(x=>x.id===id);if(i<0)return;to=Math.max(0,Math.min(a.length-1,to));const[x]=a.splice(i,1);a.splice(to,0,x);S.items=[...S.items.filter(y=>y.col!==c),...a]}
+const num=v=>v===''||v==null?null:Number(v);
+const A={
+ tab(d){ui.tab=d.v;ui.q='';ui.f='all';ui.s='custom';ui.re=false;render()},
+ filt(d){ui.f=d.v;render()},reo(){ui.re=!ui.re;render()},
+ open(d){if(!ui.re)detail(d.id)},bd(d,t,e){if(e.target===t)closeM()},close:closeM,back(d){d.id?detail(d.id):closeM()},
+ up(d,t,e){const i=get(d.id);mv(i.col,d.id,pos(i)-2);save();drawGrid()},dn(d){const i=get(d.id);mv(i.col,d.id,pos(i));save();drawGrid()},
+ status(d){const i=get(d.id);i.status=d.v;refresh();if(d.v==='assistido'||d.v==='reassistido')viewForm(d.id)},
+ addv(d){viewForm(d.id)},editv(d){viewForm(d.id,+d.k)},
+ savev(d){const i=get(d.id),k=+d.k,n=$('#vn').value,v={d:$('#vd').value||today(),n:n===''?null:Math.min(10,Math.max(0,+n)),c:$('#vc').value.trim()};
+  if(k>=0)i.views[k]={...i.views[k],...v};else{i.views.push({t:Date.now(),...v});i.status=i.views.length>1?'reassistido':'assistido'}refresh();detail(d.id)},
+ delv(d){conf('Excluir esta visualização?',()=>{get(d.id).views.splice(+d.k,1);refresh();detail(d.id)})},
+ new(){itemForm(null,ui.tab)},edit(d){itemForm(d.id)},
+ savei(d){const t=$('#ft').value.trim();if(!t)return toast('Informe o título');
+  const o={title:t,type:$('#fy').value,year:num($('#fa').value),runtime:num($('#fr').value),seasons:num($('#fs').value),eps:num($('#fe').value)},u=$('#fu').value.trim(),p=Math.max(1,+$('#fp').value||1);
+  let i;if(d.id){i=get(d.id);Object.assign(i,o);if(tmpP)i.poster=tmpP;else if(u)i.poster=u;else if(!i.poster.startsWith('data:'))i.poster=''}
+  else{i={id:'u'+Date.now(),col:d.c,status:'nao',views:[],poster:tmpP||u,...o};S.items.push(i)}
+  mv(i.col,i.id,p-1);tmpP=null;refresh();if(d.id)detail(d.id);else closeM()},
+ del(d){const i=get(d.id);conf(`Excluir “${esc(i.title)}” e todo o seu histórico? Esta ação não pode ser desfeita.`,()=>{S.items=S.items.filter(x=>x.id!==d.id);closeM();refresh()})},
+ ok(){const f=cb;cb=null;f&&f()},
+ exp(){const j=JSON.stringify(S);M(`<h2>Exportar</h2><p class="mu">Copie o texto abaixo e guarde (Notas, e-mail, etc.).</p><textarea id="ex" style="min-height:160px" readonly>${esc(j)}</textarea><button class="btn red" data-act="copy">Copiar</button><button class="btn" data-act="close">Fechar</button>`)},
+ copy(){const e=$('#ex');e.select();try{navigator.clipboard.writeText(e.value).then(()=>toast('Copiado'),()=>{document.execCommand('copy');toast('Copiado')})}catch(x){document.execCommand('copy');toast('Copiado')}},
+ imp(){M(`<h2>Importar backup</h2><p class="mu">Escolha o arquivo .json ou cole o texto exportado. Os dados atuais serão substituídos.</p><input type="file" accept=".json,application/json" onchange="impFile(this)"><label>ou cole aqui</label><textarea id="im"></textarea><button class="btn red" data-act="doimp">Importar</button><button class="btn" data-act="close">Cancelar</button>`)},
+ doimp(){try{const o=JSON.parse($('#im').value);if(!o||!Array.isArray(o.items))throw 0;conf('Substituir todos os dados atuais pelo backup?',()=>{S=o;save();closeM();render();toast('Backup importado')})}catch(e){toast('JSON inválido')}}};
+function impFile(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#im').value=r.result};r.readAsText(f)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t&&A[t.dataset.act])A[t.dataset.act](t.dataset,t,e)});
+let dragId=null;
+document.addEventListener('dragstart',e=>{const c=e.target.closest('.card');if(c){dragId=c.dataset.id;e.dataTransfer.effectAllowed='move'}});
+document.addEventListener('dragover',e=>{const c=e.target.closest('.card');if(c&&dragId){e.preventDefault();document.querySelectorAll('.dr').forEach(x=>x.classList.remove('dr'));c.classList.add('dr')}});
+document.addEventListener('drop',e=>{const c=e.target.closest('.card');if(c&&dragId&&c.dataset.id!==dragId){e.preventDefault();const t=get(c.dataset.id);mv(t.col,dragId,pos(t)-1);save();drawGrid()}dragId=null});
+function pwa(){try{const cv=document.createElement('canvas');cv.width=cv.height=180;const g=cv.getContext('2d');const gr=g.createRadialGradient(90,70,10,90,90,130);gr.addColorStop(0,'#3a0a0d');gr.addColorStop(1,'#0b0b0d');g.fillStyle=gr;g.fillRect(0,0,180,180);g.strokeStyle='#e62429';g.lineWidth=12;g.beginPath();g.arc(90,90,56,0,7);g.stroke();g.fillStyle='#fff';g.beginPath();g.moveTo(76,64);g.lineTo(76,116);g.lineTo(121,90);g.closePath();g.fill();
+ const ic=cv.toDataURL('image/png'),l=document.createElement('link');
+ const mf={name:'Marvel Watch',short_name:'Marvel Watch',display:'standalone',background_color:'#0b0b0d',theme_color:'#0b0b0d',start_url:location.href,icons:[{src:ic,sizes:'180x180',type:'image/png'}]};
+ const m=document.createElement('link');m.rel='manifest';m.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/manifest+json'}));document.head.appendChild(m)}catch(e){}}
+const TB='https://image.tmdb.org/t/p/w500',PO={},PF={};
+function purl(p){p=String(p||'').trim();if(/^(https:\/\/|data:image\/)/.test(p))return p;if(p.startsWith('/'))return TB+p;return''}
+function diag(){const a=S.items,w=a.filter(i=>purl(i.poster)),ok=w.filter(i=>PO[i.id]).length,bad=w.filter(i=>PF[i.id]),no=a.filter(i=>!purl(i.poster));
+ return`<p class="mu">Cartazes cadastrados: <b>${w.length}</b> de ${a.length}<br>Carregaram: <b>${ok}</b><br>Falharam: <b>${bad.length}</b>${bad.length?' ('+bad.map(i=>esc(i.title)).join('; ')+')':''}<br>Ainda não testados: <b>${w.length-ok-bad.length}</b><br>Sem cartaz: <b>${no.length}</b>${no.length?'<br>'+no.map(i=>esc(i.title)).join('; '):''}</p>`}
+A.fixp=()=>{const t=S.items.filter(i=>purl(i.poster)&&!PO[i.id]);let n=t.length;const up=()=>{const e=document.getElementById('dg');if(e)e.innerHTML=diag()};if(!n){toast('Nenhum cartaz para testar');up();return}toast('Testando cartazes…');
+ t.forEach(i=>{const im=new Image(),u=purl(i.poster),fin=()=>{if(--n===0)up()};im.onload=()=>{PO[i.id]=1;delete PF[i.id];fin()};im.onerror=()=>{PF[i.id]=1;delete PO[i.id];fin()};im.src=u.startsWith('data:')?u:u+(u.includes('?')?'&':'?')+'r='+Date.now()})};
+let DB=null,UID=null,remote={},ready=false,pt=null,sy='Conectando…';
+const ss=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
+function setSy(t){sy=t;const e=document.getElementById('sy');if(e)e.textContent=t}
+function queue(){if(!ready)return;clearTimeout(pt);pt=setTimeout(push,600)}
+async function push(){pt=null;try{const c=DB.collection('data/users/'+UID),want=new Set();
+ for(const [o,it] of S.items.entries()){const d={...it,o},s=ss(d);want.add(d.id);if(remote[d.id]!==s){await c.doc(d.id).set(d);remote[d.id]=s}}
+ for(const id of Object.keys(remote))if(!want.has(id)){await c.doc(id).delete();delete remote[id]}
+ setSy('Sincronizado ✓ '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))}catch(e){setSy('Falha ao sincronizar; tentarei de novo na próxima alteração')}}
+async function initSync(){try{if(typeof claude==='undefined'){setSy('Dados salvos neste aparelho. Para levar para outro celular, use Exportar e Importar backup.');return}const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+ if(!db||!user){setSy('Sincronização indisponível. Abra o link logado na sua conta do Claude.');return}
+ DB=db;UID=await user.id();if(!UID){setSy('Sincronização indisponível (sem conta).');return}
+ db.collection('data/users/'+UID).onSnapshot(snap=>{if(snap.metadata.fromCache&&snap.empty)return;
+  if(!ready&&snap.empty){ready=true;push();return}
+  if(pt)return;
+  const arr=snap.docs.map(d=>d.data()).sort((a,b)=>a.o-b.o);remote={};snap.docs.forEach(d=>remote[d.id]=ss(d.data()));
+  const items=arr.map(({o,...r})=>r);ready=true;
+  if(ss(items)!==ss(S.items)){S.items=items;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+  setSy('Sincronizado ✓')},()=>setSy('Falha ao sincronizar'))}catch(e){setSy('Sincronização indisponível.')}}
+load();render();initSync();
+</script></body></html>
